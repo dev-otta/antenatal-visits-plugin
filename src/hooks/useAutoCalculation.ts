@@ -1,0 +1,96 @@
+import { useEffect } from 'react';
+import { TrackerEnrollment } from '../types';
+import { calculateAncDates } from '../utils/ancCalculation';
+import { formatDateForAPI, getDhis2BaseUrl } from '../utils/dateUtils';
+import {
+  extractGestationalAge,
+  extractFirstVisitDate,
+} from '../utils/enrollmentDataExtractor';
+
+interface UseAutoCalculationProps {
+  enrollmentData: { enrollment?: TrackerEnrollment } | undefined;
+  gaDataElementId: string;
+  firstVisitProgramStageId?: string;
+  targetEventId: string | null;
+  autoCalculated: boolean;
+  manualReset: boolean;
+  onCalculated: (visits: ReturnType<typeof calculateAncDates>, referenceDate: Date) => void;
+  onReferenceDateSet: (date: Date, dateStr: string) => void;
+}
+
+export function useAutoCalculation({
+  enrollmentData,
+  gaDataElementId,
+  firstVisitProgramStageId,
+  targetEventId,
+  autoCalculated,
+  manualReset,
+  onCalculated,
+  onReferenceDateSet,
+}: UseAutoCalculationProps) {
+  useEffect(() => {
+    if (
+      autoCalculated ||
+      manualReset ||
+      !enrollmentData?.enrollment ||
+      !gaDataElementId ||
+      gaDataElementId.includes('replace_with')
+    ) {
+      return;
+    }
+
+    const enrollment = enrollmentData.enrollment;
+
+    const firstVisitDate = extractFirstVisitDate(
+      enrollment,
+      firstVisitProgramStageId
+    );
+    if (firstVisitDate) {
+      onReferenceDateSet(firstVisitDate, formatDateForAPI(firstVisitDate));
+    }
+
+    const gestationalAge = extractGestationalAge(enrollment, gaDataElementId);
+    if (gestationalAge) {
+      const refDate = firstVisitDate || new Date();
+      const visits = calculateAncDates(gestationalAge, refDate);
+      onCalculated(visits, refDate);
+      return;
+    }
+
+    if (targetEventId) {
+      const baseUrl = getDhis2BaseUrl();
+
+      fetch(`${baseUrl}/api/tracker/events/${targetEventId}.json?`, {
+        credentials: 'include',
+        headers: { Accept: 'application/json' },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((eventData) => {
+          if (!eventData?.dataValues) return;
+
+          const dataValue = eventData.dataValues.find(
+            (dv: { dataElement: string }) => dv.dataElement === gaDataElementId
+          );
+          if (dataValue) {
+            const value = parseFloat(dataValue.value);
+            if (!isNaN(value) && value > 0) {
+              const refDate = firstVisitDate || new Date();
+              const visits = calculateAncDates(value, refDate);
+              onCalculated(visits, refDate);
+            }
+          }
+        })
+        .catch(() => {});
+    }
+  }, [
+    autoCalculated,
+    manualReset,
+    enrollmentData,
+    gaDataElementId,
+    firstVisitProgramStageId,
+    targetEventId,
+    onCalculated,
+    onReferenceDateSet,
+  ]);
+}
+

@@ -1,0 +1,14 @@
+node_modules
+build
+dist
+.cache
+*.log
+.DS_Store
+coverage
+.env
+.env.local
+yarn-error.log
+.vscode
+.idea
+.d2
+src/locales/
