@@ -1,11 +1,11 @@
 import { useState, useCallback } from 'react';
 import { useDataMutation } from '@dhis2/app-runtime';
 import i18n from '@dhis2/d2-i18n';
-import { CalculatedVisit, TrackerEnrollment } from '../types';
+import { CalculatedContact, TrackerEnrollment } from '../types';
 import { formatDateForAPI } from '../utils/dateUtils';
 import {
   hasEventForDate,
-  getScheduledVisitNumbers,
+  getScheduledContactNumbers,
 } from '../utils/eventScheduler';
 
 export function useEventScheduling() {
@@ -44,17 +44,17 @@ export function useEventScheduling() {
     }),
   });
 
-  const scheduleVisits = useCallback(
+  const scheduleContacts = useCallback(
     async (
       enrollmentData: { enrollment?: TrackerEnrollment } | undefined,
-      visits: CalculatedVisit[],
+      contacts: CalculatedContact[],
       teiIdFromProps: string | null,
-      followUpVisitProgramStageId: string | undefined,
-      ancVisitNumberDataElementId: string | undefined,
+      followUpContactProgramStageId: string | undefined,
+      ancContactNumberDataElementId: string | undefined,
       refetchEnrollment?: () => Promise<unknown>
     ): Promise<string | null> => {
-      if (!enrollmentData?.enrollment || visits.length === 0) {
-        return i18n.t('No visits to schedule');
+      if (!enrollmentData?.enrollment || contacts.length === 0) {
+        return i18n.t('No contacts to schedule');
       }
 
       setIsScheduling(true);
@@ -64,11 +64,11 @@ export function useEventScheduling() {
         const events = enrollment.events || [];
 
         if (
-          !followUpVisitProgramStageId ||
-          followUpVisitProgramStageId.includes('replace_with')
+          !followUpContactProgramStageId ||
+          followUpContactProgramStageId.includes('replace_with')
         ) {
           setIsScheduling(false);
-          return i18n.t('Follow-up visit program stage not configured. Please update the config with followUpVisit program stage ID.');
+          return i18n.t('Follow-up contact program stage not configured. Please update the config with followUpContact program stage ID.');
         }
 
         const trackedEntityInstanceId =
@@ -81,45 +81,45 @@ export function useEventScheduling() {
           return i18n.t('Unable to determine tracked entity instance. Please ensure the enrollment has a valid tracked entity instance.');
         }
 
-        const scheduledVisitNumbers = getScheduledVisitNumbers(
+        const scheduledContactNumbers = getScheduledContactNumbers(
           events,
-          followUpVisitProgramStageId,
-          ancVisitNumberDataElementId
+          followUpContactProgramStageId,
+          ancContactNumberDataElementId
         );
 
-        const visitsToSchedule = visits.filter((v) => {
-          if (v.visitNumber <= 1) return false;
-          if (scheduledVisitNumbers.has(v.visitNumber)) return false;
-          if (hasEventForDate(v.visitDate, events, followUpVisitProgramStageId))
+        const contactsToSchedule = contacts.filter((c) => {
+          if (c.contactNumber <= 1) return false;
+          if (scheduledContactNumbers.has(c.contactNumber)) return false;
+          if (hasEventForDate(c.contactDate, events, followUpContactProgramStageId))
             return false;
           return true;
         });
 
-        if (visitsToSchedule.length === 0) {
+        if (contactsToSchedule.length === 0) {
           setIsScheduling(false);
-          return i18n.t('All visits are already scheduled or completed.');
+          return i18n.t('All contacts are already scheduled or completed.');
         }
 
         const errors: string[] = [];
 
-        for (const visit of visitsToSchedule) {
+        for (const contact of contactsToSchedule) {
           try {
             const dataValues: Array<{ dataElement: string; value: string }> = [];
 
-            if (ancVisitNumberDataElementId) {
+            if (ancContactNumberDataElementId) {
               dataValues.push({
-                dataElement: ancVisitNumberDataElementId,
-                value: visit.visitNumber.toString(),
+                dataElement: ancContactNumberDataElementId,
+                value: contact.contactNumber.toString(),
               });
             }
 
             await createEvent({
-              programStage: followUpVisitProgramStageId,
+              programStage: followUpContactProgramStageId,
               orgUnit: enrollment.orgUnit || '',
               enrollment: enrollment.enrollment || '',
               program: enrollment.program || '',
               trackedEntityInstance: trackedEntityInstanceId,
-              dueDate: formatDateForAPI(visit.visitDate),
+              dueDate: formatDateForAPI(contact.contactDate),
               status: 'SCHEDULE',
               dataValues,
             });
@@ -128,8 +128,8 @@ export function useEventScheduling() {
               (err as Error)?.message ||
               (err as object)?.toString() ||
               'Unknown error';
-            errors.push(`Visit ${visit.visitNumber}: ${errorMsg}`);
-            console.error(`Error scheduling visit ${visit.visitNumber}:`, err);
+            errors.push(`Contact ${contact.contactNumber}: ${errorMsg}`);
+            console.error(`Error scheduling contact ${contact.contactNumber}:`, err);
           }
         }
 
@@ -153,7 +153,7 @@ export function useEventScheduling() {
           'Unknown error';
         console.error(err);
         setIsScheduling(false);
-        return i18n.t('Error scheduling visits: {{error}}', { error: errorMsg, nsSeparator: '~:~' });
+        return i18n.t('Error scheduling contacts: {{error}}', { error: errorMsg, nsSeparator: '~:~' });
       }
     },
     [createEvent]
@@ -161,6 +161,6 @@ export function useEventScheduling() {
 
   return {
     isScheduling,
-    scheduleVisits,
+    scheduleContacts,
   };
 }

@@ -21,31 +21,30 @@ export function hasEventForDate(
   });
 }
 
-export function getScheduledVisitNumbers(
+export function getScheduledContactNumbers(
   events: TrackerEvent[],
   programStageId: string,
-  ancVisitNumberDataElementId?: string
+  ancContactNumberDataElementId?: string
 ): Set<number> {
-  const scheduledVisits = new Set<number>();
+  const scheduledContacts = new Set<number>();
 
   events.forEach((event) => {
     if (event.programStage !== programStageId) {
       return;
     }
 
-    if (ancVisitNumberDataElementId && event.dataValues) {
-      const visitNumberValue = event.dataValues.find(
-        (dv) => dv.dataElement === ancVisitNumberDataElementId
+    if (ancContactNumberDataElementId && event.dataValues) {
+      const contactNumberValue = event.dataValues.find(
+        (dv) => dv.dataElement === ancContactNumberDataElementId
       );
-      if (visitNumberValue) {
-        const visitNum = parseInt(visitNumberValue.value, 10);
-        if (!isNaN(visitNum) && visitNum > 0) {
-          scheduledVisits.add(visitNum);
+      if (contactNumberValue) {
+        const contactNum = parseInt(contactNumberValue.value, 10);
+        if (!isNaN(contactNum) && contactNum > 0) {
+          scheduledContacts.add(contactNum);
         }
       }
     }
   });
 
-  return scheduledVisits;
+  return scheduledContacts;
 }
-

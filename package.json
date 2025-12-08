@@ -1,7 +1,7 @@
 {
-  "name": "antenatal-visits-plugin",
+  "name": "antenatal-contacts-plugin",
   "version": "1.0.0",
-  "description": "DHIS2 Tracker plugin for calculating ANC visit dates based on LMP and gestational age",
+  "description": "DHIS2 Tracker plugin for calculating ANC contact dates based on LMP and gestational age",
   "license": "BSD-3-Clause",
   "private": true,
   "dhis2": {

@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2025-11-20T12:54:52.853Z\n"
-"PO-Revision-Date: 2025-11-20T12:54:52.853Z\n"
+"POT-Creation-Date: 2025-12-08T14:05:15.688Z\n"
+"PO-Revision-Date: 2025-12-08T14:05:15.688Z\n"
 
 msgid "Please enter the gestational age"
 msgstr "Please enter the gestational age"
@@ -14,40 +14,40 @@ msgstr "Please enter the gestational age"
 msgid "Please enter a valid gestational age"
 msgstr "Please enter a valid gestational age"
 
-msgid "Error calculating visit dates. Please check the date format."
-msgstr "Error calculating visit dates. Please check the date format."
+msgid "Error calculating contact dates. Please check the date format."
+msgstr "Error calculating contact dates. Please check the date format."
 
-msgid "Antenatal Visit Date Calculator"
-msgstr "Antenatal Visit Date Calculator"
+msgid "Antenatal Contact Date Calculator"
+msgstr "Antenatal Contact Date Calculator"
 
 msgid ""
-"Calculate the recommended dates for all 8 antenatal care visits based on "
+"Calculate the recommended dates for all 8 antenatal care contacts based on "
 "the Last Menstrual Period (LMP)."
 msgstr ""
-"Calculate the recommended dates for all 8 antenatal care visits based on "
+"Calculate the recommended dates for all 8 antenatal care contacts based on "
 "the Last Menstrual Period (LMP)."
 
 msgid "Calculating..."
 msgstr "Calculating..."
 
-msgid "Calculate Visit Dates"
-msgstr "Calculate Visit Dates"
+msgid "Calculate Contact Dates"
+msgstr "Calculate Contact Dates"
 
 msgid "Reset"
 msgstr "Reset"
 
-msgid "Calculated Visit Schedule"
-msgstr "Calculated Visit Schedule"
+msgid "Calculated Contact Schedule"
+msgstr "Calculated Contact Schedule"
 
-msgid "Visit Schedule Generated"
-msgstr "Visit Schedule Generated"
+msgid "Contact Schedule Generated"
+msgstr "Contact Schedule Generated"
 
 msgid ""
-"The following visit dates are calculated based on WHO guidelines and "
-"gestational age at each visit."
+"The following contact dates are calculated based on WHO guidelines and "
+"gestational age at each contact."
 msgstr ""
-"The following visit dates are calculated based on WHO guidelines and "
-"gestational age at each visit."
+"The following contact dates are calculated based on WHO guidelines and "
+"gestational age at each contact."
 
 msgid "Configuration Error"
 msgstr "Configuration Error"
@@ -59,17 +59,17 @@ msgid "Configuration Required"
 msgstr "Configuration Required"
 
 msgid ""
-"Please update the ancvisits.config.json file or dataStore with your GA data "
-"element ID."
+"Please update the anccontacts.config.json file or dataStore with your GA "
+"data element ID."
 msgstr ""
-"Please update the ancvisits.config.json file or dataStore with your GA data "
-"element ID."
+"Please update the anccontacts.config.json file or dataStore with your GA "
+"data element ID."
 
-msgid "ANC Visit Calculator"
-msgstr "ANC Visit Calculator"
+msgid "ANC Contact Calculator"
+msgstr "ANC Contact Calculator"
 
-msgid "Calculate Visits"
-msgstr "Calculate Visits"
+msgid "Calculate Contacts"
+msgstr "Calculate Contacts"
 
 msgid "Error"
 msgstr "Error"
@@ -83,17 +83,23 @@ msgstr "No Gestational Age Found"
 msgid "Gestational age data not found in enrollment."
 msgstr "Gestational age data not found in enrollment."
 
+msgid "Recommended Contact Schedule"
+msgstr "Recommended Contact Schedule"
+
+msgid "Based on GA at first contact: {{weeks}} weeks and first contact date:"
+msgstr "Based on GA at first contact: {{weeks}} weeks and first contact date:"
+
 msgid "Gestational Age (weeks)"
 msgstr "Gestational Age (weeks)"
 
-msgid "First Visit Date"
-msgstr "First Visit Date"
+msgid "First Contact Date"
+msgstr "First Contact Date"
 
-msgid "Visit Number"
-msgstr "Visit Number"
+msgid "Contact Number"
+msgstr "Contact Number"
 
-msgid "Recommended Visit Date"
-msgstr "Recommended Visit Date"
+msgid "Recommended Contact Date"
+msgstr "Recommended Contact Date"
 
 msgid "Gestational Age (Weeks)"
 msgstr "Gestational Age (Weeks)"
@@ -101,55 +107,49 @@ msgstr "Gestational Age (Weeks)"
 msgid "ANC {{number}}"
 msgstr "ANC {{number}}"
 
-msgid "Schedule Visits ({{range}})"
-msgstr "Schedule Visits ({{range}})"
+msgid "Schedule Contacts ({{range}})"
+msgstr "Schedule Contacts ({{range}})"
 
 msgid "Scheduling..."
 msgstr "Scheduling..."
 
-msgid "All Visits Scheduled"
-msgstr "All Visits Scheduled"
+msgid "All Contacts Scheduled"
+msgstr "All Contacts Scheduled"
 
-msgid "Recommended Visit Schedule"
-msgstr "Recommended Visit Schedule"
-
-msgid "Based on GA at first visit: {{weeks}} weeks and first visit date:"
-msgstr "Based on GA at first visit: {{weeks}} weeks and first visit date:"
-
-msgid "No visits to schedule"
-msgstr "No visits to schedule"
-
-msgid ""
-"Follow-up visit program stage not configured. Please update the config with "
-"followUpVisit program stage ID."
-msgstr ""
-"Follow-up visit program stage not configured. Please update the config with "
-"followUpVisit program stage ID."
-
-msgid ""
-"Unable to determine tracked entity instance. Please ensure the enrollment "
-"has a valid tracked entity instance."
-msgstr ""
-"Unable to determine tracked entity instance. Please ensure the enrollment "
-"has a valid tracked entity instance."
-
-msgid "All visits are already scheduled or completed."
-msgstr "All visits are already scheduled or completed."
-
-msgid "Some events could not be scheduled: {{errors}}"
-msgstr "Some events could not be scheduled: {{errors}}"
-
-msgid "Error scheduling visits: {{error}}"
-msgstr "Error scheduling visits: {{error}}"
-
-msgid "Please enter the first visit date"
-msgstr "Please enter the first visit date"
+msgid "Please enter the first contact date"
+msgstr "Please enter the first contact date"
 
 msgid "Please enter a valid number for gestational age"
 msgstr "Please enter a valid number for gestational age"
 
-msgid "Please enter a valid first visit date"
-msgstr "Please enter a valid first visit date"
+msgid "Please enter a valid first contact date"
+msgstr "Please enter a valid first contact date"
 
-msgid "Error calculating visit dates."
-msgstr "Error calculating visit dates."
+msgid "Error calculating contact dates."
+msgstr "Error calculating contact dates."
+
+msgid "No contacts to schedule"
+msgstr "No contacts to schedule"
+
+msgid ""
+"Follow-up contact program stage not configured. Please update the config "
+"with followUpContact program stage ID."
+msgstr ""
+"Follow-up contact program stage not configured. Please update the config "
+"with followUpContact program stage ID."
+
+msgid ""
+"Unable to determine tracked entity instance. Please ensure the enrollment "
+"has a valid tracked entity instance."
+msgstr ""
+"Unable to determine tracked entity instance. Please ensure the enrollment "
+"has a valid tracked entity instance."
+
+msgid "All contacts are already scheduled or completed."
+msgstr "All contacts are already scheduled or completed."
+
+msgid "Some events could not be scheduled: {{errors}}"
+msgstr "Some events could not be scheduled: {{errors}}"
+
+msgid "Error scheduling contacts: {{error}}"
+msgstr "Error scheduling contacts: {{error}}"

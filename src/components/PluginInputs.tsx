@@ -6,16 +6,16 @@ import { LmpInput } from './LmpInput';
 interface PluginInputsProps {
   lmpDate: string;
   onLmpDateChange: (value: string) => void;
-  firstVisitDateInput: string;
-  onFirstVisitDateChange: (value: string) => void;
+  firstContactDateInput: string;
+  onFirstContactDateChange: (value: string) => void;
   error: string;
 }
 
 export const PluginInputs: React.FC<PluginInputsProps> = ({
   lmpDate,
   onLmpDateChange,
-  firstVisitDateInput,
-  onFirstVisitDateChange,
+  firstContactDateInput,
+  onFirstContactDateChange,
   error,
 }) => {
   return (
@@ -30,11 +30,11 @@ export const PluginInputs: React.FC<PluginInputsProps> = ({
     >
       <LmpInput value={lmpDate} onChange={onLmpDateChange} error={error} />
       <InputField
-        label={i18n.t('First Visit Date')}
+        label={i18n.t('First Contact Date')}
         type="date"
-        value={firstVisitDateInput}
+        value={firstContactDateInput}
         onChange={({ value }: { value?: string }) =>
-          onFirstVisitDateChange(value || '')
+          onFirstContactDateChange(value || '')
         }
         error={!!error && !lmpDate}
         validationText={error && !lmpDate ? error : undefined}

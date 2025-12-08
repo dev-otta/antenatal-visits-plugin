@@ -4,12 +4,12 @@ import i18n from '@dhis2/d2-i18n';
 import { LmpInput } from './components/LmpInput';
 import { ResultsTable } from './components/ResultsTable';
 import { calculateAncDates } from './utils/ancCalculation';
-import { CalculatedVisit } from './types';
+import { CalculatedContact } from './types';
 import classes from './App.module.css';
 
 const App: React.FC = () => {
   const [lmpDate, setLmpDate] = useState<string>('');
-  const [visits, setVisits] = useState<CalculatedVisit[]>([]);
+  const [contacts, setContacts] = useState<CalculatedContact[]>([]);
   const [error, setError] = useState<string>('');
   const [isCalculating, setIsCalculating] = useState<boolean>(false);
 
@@ -29,10 +29,10 @@ const App: React.FC = () => {
         setIsCalculating(false);
         return;
       }
-      const calculatedVisits = calculateAncDates(gestationalAge);
-      setVisits(calculatedVisits);
+      const calculatedContacts = calculateAncDates(gestationalAge);
+      setContacts(calculatedContacts);
     } catch (err) {
-      setError(i18n.t('Error calculating visit dates. Please check the date format.'));
+      setError(i18n.t('Error calculating contact dates. Please check the date format.'));
       console.error(err);
     } finally {
       setIsCalculating(false);
@@ -41,7 +41,7 @@ const App: React.FC = () => {
 
   const handleReset = () => {
     setLmpDate('');
-    setVisits([]);
+    setContacts([]);
     setError('');
   };
 
@@ -49,9 +49,9 @@ const App: React.FC = () => {
     <div className={classes.container}>
       <Card>
         <div style={{ padding: '24px' }}>
-          <h1>{i18n.t('Antenatal Visit Date Calculator')}</h1>
+          <h1>{i18n.t('Antenatal Contact Date Calculator')}</h1>
           <p style={{ marginBottom: '24px', color: '#6b7280' }}>
-            {i18n.t('Calculate the recommended dates for all 8 antenatal care visits based on the Last Menstrual Period (LMP).')}
+            {i18n.t('Calculate the recommended dates for all 8 antenatal care contacts based on the Last Menstrual Period (LMP).')}
           </p>
 
           <div style={{ marginBottom: '24px', maxWidth: '400px' }}>
@@ -64,7 +64,7 @@ const App: React.FC = () => {
               onClick={handleCalculate}
               disabled={isCalculating || !lmpDate}
             >
-              {isCalculating ? i18n.t('Calculating...') : i18n.t('Calculate Visit Dates')}
+              {isCalculating ? i18n.t('Calculating...') : i18n.t('Calculate Contact Dates')}
             </Button>
             <Button onClick={handleReset} disabled={isCalculating}>
               {i18n.t('Reset')}
@@ -83,16 +83,16 @@ const App: React.FC = () => {
             </div>
           )}
 
-          {visits.length > 0 && !isCalculating && (
+          {contacts.length > 0 && !isCalculating && (
             <div style={{ marginTop: '32px' }}>
               <h2 style={{ marginBottom: '16px' }}>
-                {i18n.t('Calculated Visit Schedule')}
+                {i18n.t('Calculated Contact Schedule')}
               </h2>
-              <NoticeBox title={i18n.t('Visit Schedule Generated')}>
-                {i18n.t('The following visit dates are calculated based on WHO guidelines and gestational age at each visit.')}
+              <NoticeBox title={i18n.t('Contact Schedule Generated')}>
+                {i18n.t('The following contact dates are calculated based on WHO guidelines and gestational age at each contact.')}
               </NoticeBox>
               <div style={{ marginTop: '16px' }}>
-                <ResultsTable visits={visits} />
+                <ResultsTable contacts={contacts} />
               </div>
             </div>
           )}

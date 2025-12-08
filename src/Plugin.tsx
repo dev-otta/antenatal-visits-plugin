@@ -5,13 +5,13 @@ import { PluginProps, TrackerEnrollment } from './types';
 import { getSystemCalendar } from './utils/dateUtils';
 import { usePluginConfig } from './hooks/usePluginConfig';
 import { useEnrollmentData } from './hooks/useEnrollmentData';
-import { useVisitCalculation } from './hooks/useVisitCalculation';
+import { useContactCalculation } from './hooks/useContactCalculation';
 import { useEventScheduling } from './hooks/useEventScheduling';
 import { useAutoCalculation } from './hooks/useAutoCalculation';
 import { PluginInputs } from './components/PluginInputs';
 import { ResultsTable } from './components/ResultsTable';
 import { ScheduleButton } from './components/ScheduleButton';
-import { VisitScheduleDisplay } from './components/VisitScheduleDisplay';
+import { ContactScheduleDisplay } from './components/ContactScheduleDisplay';
 
 const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
   const [systemCalendar, setSystemCalendar] = useState<string>('gregory');
@@ -27,9 +27,9 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
   const {
     lmpDate,
     setLmpDate,
-    firstVisitDateInput,
-    setFirstVisitDateInput,
-    visits,
+    firstContactDateInput,
+    setFirstContactDateInput,
+    contacts,
     error,
     setError,
     isCalculating,
@@ -38,11 +38,11 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
     manualReset,
     handleCalculate,
     handleReset,
-    setCalculatedVisits,
+    setCalculatedContacts,
     setReferenceDateAndInput,
-  } = useVisitCalculation({ publicHolidays: config.settings?.publicHolidays });
+  } = useContactCalculation({ publicHolidays: config.settings?.publicHolidays });
 
-  const { isScheduling, scheduleVisits } = useEventScheduling();
+  const { isScheduling, scheduleContacts } = useEventScheduling();
 
   useEffect(() => {
     setSystemCalendar(config.settings?.calendar || getSystemCalendar());
@@ -51,22 +51,22 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
   useAutoCalculation({
     enrollmentData,
     gaDataElementId: config.metadata.dataElements.gestationalAge,
-    firstVisitProgramStageId: config.metadata.programStages?.firstVisit,
+    firstContactProgramStageId: config.metadata.programStages?.firstContact,
     targetEventId,
     autoCalculated,
     manualReset,
     publicHolidays: config.settings?.publicHolidays,
-    onCalculated: setCalculatedVisits,
+    onCalculated: setCalculatedContacts,
     onReferenceDateSet: setReferenceDateAndInput,
   });
 
-  const handleScheduleVisits = async () => {
-    const errorMsg = await scheduleVisits(
+  const handleScheduleContacts = async () => {
+    const errorMsg = await scheduleContacts(
       enrollmentData,
-      visits,
+      contacts,
       teiIdFromProps,
-      config.metadata.programStages?.followUpVisit,
-      config.metadata.dataElements?.ancVisitNumber,
+      config.metadata.programStages?.followUpContact,
+      config.metadata.dataElements?.ancContactNumber,
       refetchEnrollment
     );
     if (errorMsg) setError(errorMsg);
@@ -91,7 +91,7 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
   if (config.metadata.dataElements.gestationalAge.includes('replace_with')) {
     return (
       <NoticeBox error title={i18n.t('Configuration Required')}>
-        {i18n.t('Please update the ancvisits.config.json file or dataStore with your GA data element ID.')}
+        {i18n.t('Please update the ancContacts.config.json file or dataStore with your GA data element ID.')}
       </NoticeBox>
     );
   }
@@ -100,7 +100,7 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
     <Card>
       <div style={{ padding: '16px' }}>
         <h3 style={{ marginTop: 0, marginBottom: '16px' }}>
-          {i18n.t('ANC Visit Calculator')}
+          {i18n.t('ANC Contact Calculator')}
         </h3>
 
         {!autoCalculated && (
@@ -108,8 +108,8 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
             <PluginInputs
               lmpDate={lmpDate}
               onLmpDateChange={setLmpDate}
-              firstVisitDateInput={firstVisitDateInput}
-              onFirstVisitDateChange={setFirstVisitDateInput}
+              firstContactDateInput={firstContactDateInput}
+              onFirstContactDateChange={setFirstContactDateInput}
               error={error}
             />
             <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
@@ -117,9 +117,9 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
                 primary
                 small
                 onClick={handleCalculate}
-                disabled={isCalculating || !lmpDate || !firstVisitDateInput}
+                disabled={isCalculating || !lmpDate || !firstContactDateInput}
               >
-                {isCalculating ? i18n.t('Calculating...') : i18n.t('Calculate Visits')}
+                {isCalculating ? i18n.t('Calculating...') : i18n.t('Calculate Contacts')}
               </Button>
             </div>
           </>
@@ -131,7 +131,7 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
           </div>
         )}
 
-        {visits.length > 0 && !isCalculating && (
+        {contacts.length > 0 && !isCalculating && (
           <div>
             {error && (
               <div style={{ marginBottom: '12px' }}>
@@ -141,15 +141,15 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
               </div>
             )}
             <div style={{ marginBottom: '12px' }}>
-              <VisitScheduleDisplay
-                visits={visits}
+              <ContactScheduleDisplay
+                contacts={contacts}
                 referenceDate={referenceDate}
                 systemCalendar={systemCalendar}
                 dateFormat={config.settings?.dateFormat}
               />
             </div>
             <ResultsTable
-              visits={visits}
+              contacts={contacts}
               dateFormat={config.settings?.dateFormat}
               calendar={systemCalendar}
             />
@@ -159,19 +159,19 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
               </Button>
               {(enrollmentIdFromProps || enrollmentData?.enrollment) && (
                 <ScheduleButton
-                  visits={visits}
+                  contacts={contacts}
                   enrollment={enrollmentData?.enrollment as TrackerEnrollment | undefined}
-                  followUpVisitProgramStageId={config.metadata.programStages?.followUpVisit}
-                  ancVisitNumberDataElementId={config.metadata.dataElements?.ancVisitNumber}
+                  followUpContactProgramStageId={config.metadata.programStages?.followUpContact}
+                  ancContactNumberDataElementId={config.metadata.dataElements?.ancContactNumber}
                   isScheduling={isScheduling}
-                  onSchedule={handleScheduleVisits}
+                  onSchedule={handleScheduleContacts}
                 />
               )}
             </div>
           </div>
         )}
 
-        {!visits.length && !isCalculating && !configLoading && autoCalculated && (
+        {!contacts.length && !isCalculating && !configLoading && autoCalculated && (
           <NoticeBox warning title={i18n.t('No Gestational Age Found')}>
             {i18n.t('Gestational age data not found in enrollment.')}
           </NoticeBox>

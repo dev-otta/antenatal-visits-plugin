@@ -13,11 +13,11 @@ import { ResultsTableProps } from '../types';
 import { formatDateWithCalendar } from '../utils/dateUtils';
 
 export const ResultsTable: React.FC<ResultsTableProps> = ({
-  visits,
+  contacts,
   dateFormat = 'dd/MM/yyyy',
   calendar = 'gregory',
 }) => {
-  if (visits.length === 0) {
+  if (contacts.length === 0) {
     return null;
   }
 
@@ -25,21 +25,21 @@ export const ResultsTable: React.FC<ResultsTableProps> = ({
     <Table>
       <TableHead>
         <TableRowHead>
-          <TableCellHead>{i18n.t('Visit Number')}</TableCellHead>
-          <TableCellHead>{i18n.t('Recommended Visit Date')}</TableCellHead>
+          <TableCellHead>{i18n.t('Contact Number')}</TableCellHead>
+          <TableCellHead>{i18n.t('Recommended Contact Date')}</TableCellHead>
           <TableCellHead>{i18n.t('Gestational Age (Weeks)')}</TableCellHead>
         </TableRowHead>
       </TableHead>
       <TableBody>
-        {visits.map((visit) => (
-          <TableRow key={visit.visitNumber}>
+        {contacts.map((contact) => (
+          <TableRow key={contact.contactNumber}>
             <TableCell>
-              {i18n.t('ANC {{number}}', { number: visit.visitNumber })}
+              {i18n.t('ANC {{number}}', { number: contact.contactNumber })}
             </TableCell>
             <TableCell>
-              {formatDateWithCalendar(visit.visitDate, calendar, dateFormat)}
+              {formatDateWithCalendar(contact.contactDate, calendar, dateFormat)}
             </TableCell>
-            <TableCell>{visit.gestationalAgeWeeks}</TableCell>
+            <TableCell>{contact.gestationalAgeWeeks}</TableCell>
           </TableRow>
         ))}
       </TableBody>

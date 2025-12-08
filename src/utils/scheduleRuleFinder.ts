@@ -2,14 +2,13 @@ import { AncScheduleRule } from '../types';
 import { scheduleRules } from '../data/scheduleRules';
 
 export function findScheduleRule(
-  visitNumber: number,
+  contactNumber: number,
   gestationalAgeAtPrevious: number
 ): AncScheduleRule | undefined {
   return scheduleRules.find(
     (rule) =>
-      rule.visitNumber === visitNumber &&
-      gestationalAgeAtPrevious >= rule.gaAtPreviousVisitMin &&
-      gestationalAgeAtPrevious <= rule.gaAtPreviousVisitMax
+      rule.contactNumber === contactNumber &&
+      gestationalAgeAtPrevious >= rule.gaAtPreviousContactMin &&
+      gestationalAgeAtPrevious <= rule.gaAtPreviousContactMax
   );
 }
-

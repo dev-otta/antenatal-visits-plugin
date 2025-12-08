@@ -2,17 +2,17 @@
   "metadata": {
     "dataElements": {
       "gestationalAge": "w9p8MQDRyMr",
-      "ancVisitNumber": "bXVD2EMF7UW"
+      "ancContactNumber": "bXVD2EMF7UW"
     },
     "programStages": {
-      "firstVisit": "iF5roNU7QWm",
-      "followUpVisit": "JqW7c9HYjVr"
+      "firstContact": "iF5roNU7QWm",
+      "followUpContact": "JqW7c9HYjVr"
     }
   },
   "settings": {
     "autoCalculate": true,
     "dateFormat": "yyyy/MM/dd",
-    "numberOfVisits": 8,
+    "numberOfContacts": 8,
     "calendar": "gregory",
     "publicHolidays": [
       "01-07",
@@ -25,4 +25,3 @@
     ]
   }
 }
-  

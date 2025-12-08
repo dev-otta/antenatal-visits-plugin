@@ -1,10 +1,10 @@
 import { useDataQuery } from '@dhis2/app-runtime';
 import { PluginConfig } from '../types';
-import config from '../ancvisits.config.json';
+import config from '../ancContacts.config.json';
 
 const configQuery = {
   config: {
-    resource: 'dataStore/ancvisits/config',
+    resource: 'dataStore/ancContacts/config',
   },
 };
 

@@ -23,23 +23,22 @@ export function extractGestationalAge(
   return null;
 }
 
-export function extractFirstVisitDate(
+export function extractFirstContactDate(
   enrollment: TrackerEnrollment,
-  firstVisitProgramStageId?: string
+  firstContactProgramStageId?: string
 ): Date | null {
-  if (!firstVisitProgramStageId) {
+  if (!firstContactProgramStageId) {
     return null;
   }
 
   const events = enrollment.events || [];
-  const firstVisitEvent = events.find(
-    (e) => e.programStage === firstVisitProgramStageId
+  const firstContactEvent = events.find(
+    (e) => e.programStage === firstContactProgramStageId
   );
 
-  if (firstVisitEvent?.occurredAt) {
-    return new Date(firstVisitEvent.occurredAt);
+  if (firstContactEvent?.occurredAt) {
+    return new Date(firstContactEvent.occurredAt);
   }
 
   return null;
 }
-

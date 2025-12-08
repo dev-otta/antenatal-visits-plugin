@@ -1,57 +1,57 @@
 import React from 'react';
 import { Button } from '@dhis2/ui';
 import i18n from '@dhis2/d2-i18n';
-import { CalculatedVisit, TrackerEnrollment } from '../types';
+import { CalculatedContact, TrackerEnrollment } from '../types';
 import {
   hasEventForDate,
-  getScheduledVisitNumbers,
+  getScheduledContactNumbers,
 } from '../utils/eventScheduler';
 
 interface ScheduleButtonProps {
-  visits: CalculatedVisit[];
+  contacts: CalculatedContact[];
   enrollment: TrackerEnrollment | undefined;
-  followUpVisitProgramStageId: string | undefined;
-  ancVisitNumberDataElementId: string | undefined;
+  followUpContactProgramStageId: string | undefined;
+  ancContactNumberDataElementId: string | undefined;
   isScheduling: boolean;
   onSchedule: () => void;
 }
 
 export const ScheduleButton: React.FC<ScheduleButtonProps> = ({
-  visits,
+  contacts,
   enrollment,
-  followUpVisitProgramStageId,
-  ancVisitNumberDataElementId,
+  followUpContactProgramStageId,
+  ancContactNumberDataElementId,
   isScheduling,
   onSchedule,
 }) => {
   const events = enrollment?.events || [];
-  const scheduledVisitNumbers = followUpVisitProgramStageId
-    ? getScheduledVisitNumbers(
+  const scheduledContactNumbers = followUpContactProgramStageId
+    ? getScheduledContactNumbers(
         events,
-        followUpVisitProgramStageId,
-        ancVisitNumberDataElementId
+        followUpContactProgramStageId,
+        ancContactNumberDataElementId
       )
     : new Set<number>();
 
-  const visitsToSchedule = visits.filter((v) => {
-    if (v.visitNumber <= 1) return false;
-    if (scheduledVisitNumbers.has(v.visitNumber)) return false;
+  const contactsToSchedule = contacts.filter((c) => {
+    if (c.contactNumber <= 1) return false;
+    if (scheduledContactNumbers.has(c.contactNumber)) return false;
     if (
-      followUpVisitProgramStageId &&
-      hasEventForDate(v.visitDate, events, followUpVisitProgramStageId)
+      followUpContactProgramStageId &&
+      hasEventForDate(c.contactDate, events, followUpContactProgramStageId)
     )
       return false;
     return true;
   });
 
-  const allScheduled = visitsToSchedule.length === 0;
-  const visitNumbers = visitsToSchedule.map((v) => v.visitNumber);
-  const minVisit = visitNumbers.length > 0 ? Math.min(...visitNumbers) : null;
-  const maxVisit = visitNumbers.length > 0 ? Math.max(...visitNumbers) : null;
+  const allScheduled = contactsToSchedule.length === 0;
+  const contactNumbers = contactsToSchedule.map((c) => c.contactNumber);
+  const minContact = contactNumbers.length > 0 ? Math.min(...contactNumbers) : null;
+  const maxContact = contactNumbers.length > 0 ? Math.max(...contactNumbers) : null;
   const buttonText =
-    minVisit && maxVisit
-      ? i18n.t('Schedule Visits ({{range}})', { range: `${minVisit}-${maxVisit}` })
-      : i18n.t('Schedule Visits ({{range}})', { range: '2-8' });
+    minContact && maxContact
+      ? i18n.t('Schedule Contacts ({{range}})', { range: `${minContact}-${maxContact}` })
+      : i18n.t('Schedule Contacts ({{range}})', { range: '2-8' });
 
   return (
     <Button
@@ -63,7 +63,7 @@ export const ScheduleButton: React.FC<ScheduleButtonProps> = ({
       {isScheduling
         ? i18n.t('Scheduling...')
         : allScheduled
-        ? i18n.t('All Visits Scheduled')
+        ? i18n.t('All Contacts Scheduled')
         : buttonText}
     </Button>
   );

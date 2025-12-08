@@ -1,13 +1,13 @@
 export interface AncScheduleRule {
-  visitNumber: number;
-  gaAtPreviousVisitMin: number;
-  gaAtPreviousVisitMax: number;
+  contactNumber: number;
+  gaAtPreviousContactMin: number;
+  gaAtPreviousContactMax: number;
   daysToAdd: number;
 }
 
-export interface CalculatedVisit {
-  visitNumber: number;
-  visitDate: Date;
+export interface CalculatedContact {
+  contactNumber: number;
+  contactDate: Date;
   gestationalAgeWeeks: number;
 }
 
@@ -18,7 +18,7 @@ export interface LmpInputProps {
 }
 
 export interface ResultsTableProps {
-  visits: CalculatedVisit[];
+  contacts: CalculatedContact[];
   dateFormat?: string;
   calendar?: string;
 }
@@ -55,17 +55,17 @@ export interface PluginConfig {
   metadata: {
     dataElements: {
       gestationalAge: string;
-      ancVisitNumber?: string;
+      ancContactNumber?: string;
     };
     programStages?: {
-      firstVisit?: string;
-      followUpVisit?: string;
+      firstContact?: string;
+      followUpContact?: string;
     };
   };
   settings?: {
     autoCalculate?: boolean;
     dateFormat?: string;
-    numberOfVisits?: number;
+    numberOfContacts?: number;
     calendar?: string;
     publicHolidays?: string[];
   };

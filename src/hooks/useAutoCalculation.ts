@@ -4,25 +4,25 @@ import { calculateAncDates } from '../utils/ancCalculation';
 import { formatDateForAPI, getDhis2BaseUrl } from '../utils/dateUtils';
 import {
   extractGestationalAge,
-  extractFirstVisitDate,
+  extractFirstContactDate,
 } from '../utils/enrollmentDataExtractor';
 
 interface UseAutoCalculationProps {
   enrollmentData: { enrollment?: TrackerEnrollment } | undefined;
   gaDataElementId: string;
-  firstVisitProgramStageId?: string;
+  firstContactProgramStageId?: string;
   targetEventId: string | null;
   autoCalculated: boolean;
   manualReset: boolean;
   publicHolidays?: string[];
-  onCalculated: (visits: ReturnType<typeof calculateAncDates>, referenceDate: Date) => void;
+  onCalculated: (contacts: ReturnType<typeof calculateAncDates>, referenceDate: Date) => void;
   onReferenceDateSet: (date: Date, dateStr: string) => void;
 }
 
 export function useAutoCalculation({
   enrollmentData,
   gaDataElementId,
-  firstVisitProgramStageId,
+  firstContactProgramStageId,
   targetEventId,
   autoCalculated,
   manualReset,
@@ -43,19 +43,19 @@ export function useAutoCalculation({
 
     const enrollment = enrollmentData.enrollment;
 
-    const firstVisitDate = extractFirstVisitDate(
+    const firstContactDate = extractFirstContactDate(
       enrollment,
-      firstVisitProgramStageId
+      firstContactProgramStageId
     );
-    if (firstVisitDate) {
-      onReferenceDateSet(firstVisitDate, formatDateForAPI(firstVisitDate));
+    if (firstContactDate) {
+      onReferenceDateSet(firstContactDate, formatDateForAPI(firstContactDate));
     }
 
     const gestationalAge = extractGestationalAge(enrollment, gaDataElementId);
     if (gestationalAge) {
-      const refDate = firstVisitDate || new Date();
-      const visits = calculateAncDates(gestationalAge, refDate, publicHolidays);
-      onCalculated(visits, refDate);
+      const refDate = firstContactDate || new Date();
+      const contacts = calculateAncDates(gestationalAge, refDate, publicHolidays);
+      onCalculated(contacts, refDate);
       return;
     }
 
@@ -76,9 +76,9 @@ export function useAutoCalculation({
           if (dataValue) {
             const value = parseFloat(dataValue.value);
             if (!isNaN(value) && value > 0) {
-              const refDate = firstVisitDate || new Date();
-              const visits = calculateAncDates(value, refDate, publicHolidays);
-              onCalculated(visits, refDate);
+              const refDate = firstContactDate || new Date();
+              const contacts = calculateAncDates(value, refDate, publicHolidays);
+              onCalculated(contacts, refDate);
             }
           }
         })
@@ -89,11 +89,10 @@ export function useAutoCalculation({
     manualReset,
     enrollmentData,
     gaDataElementId,
-    firstVisitProgramStageId,
+    firstContactProgramStageId,
     targetEventId,
     publicHolidays,
     onCalculated,
     onReferenceDateSet,
   ]);
 }
-

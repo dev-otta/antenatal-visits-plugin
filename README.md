@@ -1,10 +1,10 @@
-# ANC Visit Date Calculator
+# ANC Contact Date Calculator
 
-A DHIS2 Tracker plugin for calculating antenatal care (ANC) visit dates based on gestational age and WHO guidelines.
+A DHIS2 Tracker plugin for calculating antenatal care (ANC) contact dates based on gestational age and WHO guidelines.
 
 ## Features
 
-- 🗓️ Calculates recommended dates for all 8 ANC visits
+- 🗓️ Calculates recommended dates for all 8 ANC contacts
 - 🌍 Supports multiple calendar systems (Gregorian, Ethiopian)
 - 📱 Responsive design with DHIS2 UI components
 - 🌐 Full internationalization (i18n) support
@@ -32,8 +32,8 @@ Or upload the bundle from `build/bundle/` directory through the DHIS2 App Manage
 
 The plugin can be configured via:
 
-1. **Local config file**: `ancvisits.config.json`
-2. **DHIS2 dataStore**: `dataStore/ancvisits/config`
+1. **Local config file**: `ancContacts.config.json`
+2. **DHIS2 dataStore**: `dataStore/ancContacts/config`
 
 ### Configuration Schema
 
@@ -42,17 +42,17 @@ The plugin can be configured via:
   "metadata": {
     "dataElements": {
       "gestationalAge": "DATA_ELEMENT_ID",
-      "ancVisitNumber": "DATA_ELEMENT_ID"
+      "ancContactNumber": "DATA_ELEMENT_ID"
     },
     "programStages": {
-      "firstVisit": "PROGRAM_STAGE_ID",
-      "followUpVisit": "PROGRAM_STAGE_ID"
+      "firstContact": "PROGRAM_STAGE_ID",
+      "followUpContact": "PROGRAM_STAGE_ID"
     }
   },
   "settings": {
     "autoCalculate": true,
     "dateFormat": "yyyy/MM/dd",
-    "numberOfVisits": 8,
+    "numberOfContacts": 8,
     "calendar": "gregory"
   }
 }
@@ -61,9 +61,9 @@ The plugin can be configured via:
 ### Configuration Parameters
 
 - **gestationalAge**: Data element ID for gestational age in weeks
-- **ancVisitNumber**: Data element ID for ANC visit number
-- **firstVisit**: Program stage ID for the first ANC visit
-- **followUpVisit**: Program stage ID for follow-up ANC visits
+- **ancContactNumber**: Data element ID for ANC contact number
+- **firstContact**: Program stage ID for the first ANC contact
+- **followUpContact**: Program stage ID for follow-up ANC contacts
 - **dateFormat**: Date format string (e.g., "yyyy/MM/dd", "dd/MM/yyyy")
 - **calendar**: Calendar system ("gregory" or "ethiopic")
 
@@ -73,9 +73,9 @@ The plugin can be configured via:
 
 The plugin automatically:
 1. Reads gestational age from the enrollment
-2. Identifies the first visit date
-3. Calculates all 8 recommended visit dates
-4. Allows scheduling of future visits directly in DHIS2
+2. Identifies the first contact date
+3. Calculates all 8 recommended contact dates
+4. Allows scheduling of future contacts directly in DHIS2
 
 ### Standalone App
 
@@ -127,15 +127,15 @@ src/
 ├── components/                    # React components
 │   ├── LmpInput.tsx              # Gestational age input
 │   ├── PluginInputs.tsx          # Plugin input fields
-│   ├── ResultsTable.tsx          # Visit schedule table
-│   ├── ScheduleButton.tsx        # Schedule visits button
-│   └── VisitScheduleDisplay.tsx  # Visit schedule notice box
+│   ├── ResultsTable.tsx          # Contact schedule table
+│   ├── ScheduleButton.tsx        # Schedule contacts button
+│   └── ContactScheduleDisplay.tsx # Contact schedule notice box
 ├── hooks/                         # Custom React hooks
 │   ├── useAutoCalculation.ts     # Auto-calculation from enrollment
 │   ├── useEnrollmentData.ts      # Enrollment data fetching
 │   ├── useEventScheduling.ts     # Event scheduling logic
 │   ├── usePluginConfig.ts        # Plugin configuration
-│   └── useVisitCalculation.ts    # Visit calculation state
+│   └── useContactCalculation.ts  # Contact calculation state
 ├── utils/                         # Utility functions
 │   ├── ancCalculation.ts         # Main calculation exports
 │   ├── calendarFormatter.ts      # Calendar formatting
@@ -146,7 +146,7 @@ src/
 │   ├── eventScheduler.ts         # Event scheduling helpers
 │   ├── gestationalAgeCalculator.ts # GA calculations
 │   ├── scheduleRuleFinder.ts     # Schedule rule matching
-│   └── visitScheduleCalculator.ts # Visit date calculations
+│   └── contactScheduleCalculator.ts # Contact date calculations
 ├── data/                          # Static data
 │   └── scheduleRules.ts          # ANC schedule rules (WHO)
 ├── types.ts                       # TypeScript type definitions
@@ -175,18 +175,18 @@ This approach ensures:
 - Proper display in user's preferred calendar
 - Compatibility with DHIS2's date handling
 
-## Visit Schedule Rules
+## Contact Schedule Rules
 
 The plugin implements WHO ANC guidelines with the following logic:
 
-- **Visit 1**: At initial enrollment (any gestational age)
-- **Visit 2-8**: Scheduled based on current gestational age at previous visit
+- **Contact 1**: At initial enrollment (any gestational age)
+- **Contact 2-8**: Scheduled based on current gestational age at previous contact
 
 Schedule intervals vary based on gestational age:
 - **Early pregnancy** (< 20 weeks): 8-week intervals
 - **Mid pregnancy** (20-31 weeks): 6-week intervals  
 - **Late pregnancy** (32-38 weeks): 2-week intervals
-- **Near term** (39+ weeks): Weekly visits
+- **Near term** (39+ weeks): Weekly contacts
 
 See `src/data/scheduleRules.ts` for complete schedule matrix.
 
@@ -202,11 +202,11 @@ All translatable strings are written in **English directly in the code**:
 import i18n from '@dhis2/d2-i18n';
 
 // Simple translation
-i18n.t('Visit Number')
+i18n.t('Contact Number')
 
 // With variables
-i18n.t('ANC {{number}}', { number: visitNumber })
-i18n.t('Based on GA at first visit: {{weeks}} weeks', { weeks: 12 })
+i18n.t('ANC {{number}}', { number: contactNumber })
+i18n.t('Based on GA at first contact: {{weeks}} weeks', { weeks: 12 })
 ```
 
 ### Extracting Translations
@@ -220,11 +220,11 @@ yarn extract-translations
 This scans your code and creates `i18n/en.pot` with all translatable strings in the standard gettext format:
 
 ```pot
-msgid "Visit Number"
-msgstr "Visit Number"
+msgid "Contact Number"
+msgstr "Contact Number"
 
-msgid "Recommended Visit Date"
-msgstr "Recommended Visit Date"
+msgid "Recommended Contact Date"
+msgstr "Recommended Contact Date"
 ```
 
 ### Generated Files (Auto-Generated)
