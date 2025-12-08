@@ -14,6 +14,7 @@ interface UseAutoCalculationProps {
   targetEventId: string | null;
   autoCalculated: boolean;
   manualReset: boolean;
+  publicHolidays?: string[];
   onCalculated: (visits: ReturnType<typeof calculateAncDates>, referenceDate: Date) => void;
   onReferenceDateSet: (date: Date, dateStr: string) => void;
 }
@@ -25,6 +26,7 @@ export function useAutoCalculation({
   targetEventId,
   autoCalculated,
   manualReset,
+  publicHolidays = [],
   onCalculated,
   onReferenceDateSet,
 }: UseAutoCalculationProps) {
@@ -52,7 +54,7 @@ export function useAutoCalculation({
     const gestationalAge = extractGestationalAge(enrollment, gaDataElementId);
     if (gestationalAge) {
       const refDate = firstVisitDate || new Date();
-      const visits = calculateAncDates(gestationalAge, refDate);
+      const visits = calculateAncDates(gestationalAge, refDate, publicHolidays);
       onCalculated(visits, refDate);
       return;
     }
@@ -75,7 +77,7 @@ export function useAutoCalculation({
             const value = parseFloat(dataValue.value);
             if (!isNaN(value) && value > 0) {
               const refDate = firstVisitDate || new Date();
-              const visits = calculateAncDates(value, refDate);
+              const visits = calculateAncDates(value, refDate, publicHolidays);
               onCalculated(visits, refDate);
             }
           }
@@ -89,6 +91,7 @@ export function useAutoCalculation({
     gaDataElementId,
     firstVisitProgramStageId,
     targetEventId,
+    publicHolidays,
     onCalculated,
     onReferenceDateSet,
   ]);

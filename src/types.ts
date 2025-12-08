@@ -67,5 +67,6 @@ export interface PluginConfig {
     dateFormat?: string;
     numberOfVisits?: number;
     calendar?: string;
+    publicHolidays?: string[];
   };
 }

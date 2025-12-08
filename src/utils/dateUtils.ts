@@ -1,6 +1,6 @@
 import { isSameDay, format } from 'date-fns';
 
-export { adjustToWeekday } from './dateAdjustments';
+export { adjustToWeekday, adjustToWorkingDay } from './dateAdjustments';
 export { formatDateWithCalendar, getSystemCalendar } from './calendarFormatter';
 export { getDhis2BaseUrl } from './dhis2Utils';
 

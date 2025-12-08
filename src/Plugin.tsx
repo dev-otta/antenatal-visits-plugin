@@ -40,7 +40,7 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
     handleReset,
     setCalculatedVisits,
     setReferenceDateAndInput,
-  } = useVisitCalculation();
+  } = useVisitCalculation({ publicHolidays: config.settings?.publicHolidays });
 
   const { isScheduling, scheduleVisits } = useEventScheduling();
 
@@ -55,6 +55,7 @@ const Plugin: React.FC<PluginProps> = ({ enrollmentId, eventId, teiId }) => {
     targetEventId,
     autoCalculated,
     manualReset,
+    publicHolidays: config.settings?.publicHolidays,
     onCalculated: setCalculatedVisits,
     onReferenceDateSet: setReferenceDateAndInput,
   });

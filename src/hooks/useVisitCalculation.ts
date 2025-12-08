@@ -4,7 +4,11 @@ import { calculateAncDates } from '../utils/ancCalculation';
 import { formatDateForAPI } from '../utils/dateUtils';
 import { CalculatedVisit } from '../types';
 
-export function useVisitCalculation() {
+interface UseVisitCalculationProps {
+  publicHolidays?: string[];
+}
+
+export function useVisitCalculation({ publicHolidays = [] }: UseVisitCalculationProps = {}) {
   const [lmpDate, setLmpDate] = useState<string>('');
   const [firstVisitDateInput, setFirstVisitDateInput] = useState<string>('');
   const [visits, setVisits] = useState<CalculatedVisit[]>([]);
@@ -42,14 +46,14 @@ export function useVisitCalculation() {
     setManualReset(false);
     try {
       setReferenceDate(firstVisitDate);
-      setVisits(calculateAncDates(currentGA, firstVisitDate));
+      setVisits(calculateAncDates(currentGA, firstVisitDate, publicHolidays));
       setAutoCalculated(true);
     } catch (err) {
       setError(i18n.t('Error calculating visit dates.'));
     } finally {
       setIsCalculating(false);
     }
-  }, [lmpDate, firstVisitDateInput]);
+  }, [lmpDate, firstVisitDateInput, publicHolidays]);
 
   const handleReset = useCallback(() => {
     setLmpDate('');

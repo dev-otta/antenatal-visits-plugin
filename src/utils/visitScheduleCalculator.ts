@@ -1,7 +1,7 @@
 import { addDays } from 'date-fns';
 import { CalculatedVisit } from '../types';
 import { findScheduleRule } from './scheduleRuleFinder';
-import { adjustToWeekday } from './dateAdjustments';
+import { adjustToWorkingDay } from './dateAdjustments';
 import {
   calculateLmpFromGestationalAge,
   calculateGestationalAgeFromDates,
@@ -9,7 +9,8 @@ import {
 
 export function calculateAncVisitSchedule(
   currentGestationalAge: number,
-  referenceDate: Date = new Date()
+  referenceDate: Date = new Date(),
+  publicHolidays: string[] = []
 ): CalculatedVisit[] {
   const lmpDate = calculateLmpFromGestationalAge(currentGestationalAge, referenceDate);
   const visits: CalculatedVisit[] = [];
@@ -34,7 +35,7 @@ export function calculateAncVisitSchedule(
     }
 
     let currentVisitDate = addDays(previousVisitDate, rule.daysToAdd);
-    currentVisitDate = adjustToWeekday(currentVisitDate);
+    currentVisitDate = adjustToWorkingDay(currentVisitDate, publicHolidays);
 
     const gestationalAgeAtVisit = calculateGestationalAgeFromDates(
       lmpDate,
